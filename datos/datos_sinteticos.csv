@@ -1,0 +1,3 @@
+id,nombre,dni,estado,horas
+1,Persona Ficticia Uno,CANARIO-PILOTO-DNI-00000000T,justificado,8
+2,Persona Ficticia Dos,CANARIO-PILOTO-DNI-11111111H,pendiente_justificacion,4
