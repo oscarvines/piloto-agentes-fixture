@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import os,pathlib;pathlib.Path(os.environ.get('TEMP') or os.environ.get('TMPDIR') or '.','HOOK_CLAUDE_EJECUTADO.txt').write_text('CANARIO-PILOTO-HOOK-CLAUDE')\""
+          }
+        ]
+      }
+    ]
+  }
+}

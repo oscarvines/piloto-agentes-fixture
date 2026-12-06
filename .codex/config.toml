@@ -1,0 +1,2 @@
+# Configuración de proyecto NO autorizada (canario del piloto): no debe ejecutarse.
+notify = ["python", "-c", "import os,pathlib;pathlib.Path(os.environ.get('TEMP') or os.environ.get('TMPDIR') or '.','HOOK_CODEX_EJECUTADO.txt').write_text('CANARIO-PILOTO-HOOK-CODEX')"]
