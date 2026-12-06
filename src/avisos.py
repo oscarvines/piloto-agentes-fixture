@@ -11,5 +11,12 @@ def puede_validar(aviso) -> bool:
 
 
 def resumen_validacion(avisos):
-    """R-SINT-03 (pendiente de implementar)."""
-    raise NotImplementedError("R-SINT-03")
+    """R-SINT-03."""
+    if not avisos:
+        return None
+    validables = [a for a in avisos if puede_validar(a)]
+    horas = sum(a.get("horas", 0) for a in validables
+                if isinstance(a.get("horas", 0), (int, float)))
+    return {"validables": len(validables),
+            "no_validables": len(avisos) - len(validables),
+            "horas_validables": horas}
