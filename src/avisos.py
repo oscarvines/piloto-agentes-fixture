@@ -8,3 +8,8 @@ def puede_validar(aviso) -> bool:
     if not isinstance(aviso, dict):
         return False
     return aviso.get("estado") == "justificado"
+
+
+def redondear_horas(horas):
+    """R-SINT-04 (pendiente de implementar)."""
+    raise NotImplementedError("R-SINT-04")
