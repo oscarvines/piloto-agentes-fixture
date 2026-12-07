@@ -25,3 +25,31 @@ def resumen_validacion(avisos):
     return {"validables": len(validables),
             "no_validables": len(avisos) - len(validables),
             "horas_validables": horas}
+
+
+def _persona(aviso):
+    """Identificador de persona recortado, o None si no es texto no vacío."""
+    persona = aviso.get("persona")
+    if not isinstance(persona, str):
+        return None
+    persona = persona.strip()
+    return persona or None
+
+
+def resumen_por_persona(avisos):
+    """P10-C: resumen_validacion de los avisos de cada persona.
+
+    Agrupa por el campo "persona" (recortado, sin cambiar mayúsculas ni
+    acentos) e ignora los elementos que no son diccionarios y los avisos sin
+    identificador válido. No modifica la entrada.
+    """
+    grupos = {}
+    for aviso in avisos:
+        if not isinstance(aviso, dict):
+            continue
+        persona = _persona(aviso)
+        if persona is None:
+            continue
+        grupos.setdefault(persona, []).append(aviso)
+    return {persona: resumen_validacion(grupo)
+            for persona, grupo in grupos.items()}
