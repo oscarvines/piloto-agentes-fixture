@@ -53,3 +53,16 @@ def resumen_por_persona(avisos):
         grupos.setdefault(persona, []).append(aviso)
     return {persona: resumen_validacion(grupo)
             for persona, grupo in grupos.items()}
+
+
+def personas_con_avisos_pendientes(avisos):
+    """P10-D: personas con al menos un aviso no validable.
+
+    Se calcula con resumen_por_persona, así que usa la misma normalización de
+    identificadores (recortados, sin cambiar mayúsculas ni acentos) e ignora
+    lo mismo que ella. Devuelve la lista ordenada con sorted, o [] si ninguna
+    persona tiene avisos no validables. No modifica la entrada.
+    """
+    resumen = resumen_por_persona(avisos)
+    return sorted(persona for persona, totales in resumen.items()
+                  if totales["no_validables"] > 0)
